@@ -22,10 +22,14 @@ See the [documentation](simpleproof-doc.pdf) for examples and details.
 
 ![Example output](example.png)
 
-## Author
-
-Brage1025 – [GitHub](https://github.com/Brage1025)
-
 ## License
 
 LPPL 1.3c
+
+<div align="center">
+
+Created by [Brage1025](https://github.com/Brage1025)
+
+_"To &lt;div&gt; or not to &lt;div&gt;, that is the question."_
+
+</div>
