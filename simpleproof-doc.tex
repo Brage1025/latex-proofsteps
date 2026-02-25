@@ -1,0 +1,59 @@
+\documentclass{article}
+\usepackage{simpleproof}
+\usepackage{fullpage}
+\usepackage{verbatim}
+\usepackage{hyperref}
+\usepackage{amsfonts}
+
+\title{The \texttt{simpleproof} package\\\small Proofs with numbered steps}
+\author{Brage1025}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\section{Introduction}
+The \texttt{simpleproof} package provides a \texttt{proof} environment for typesetting
+proofs with numbered steps and optional justifications. It is designed to be simple
+yet flexible, and serves as a demonstration of TeX programming concepts.
+
+\section{Usage}
+Load the package in the preamble:
+\begin{verbatim}
+\usepackage{simpleproof}
+\end{verbatim}
+
+Then use the \texttt{proof} environment:
+\begin{verbatim}
+\begin{proof}
+  \step{Step text.}
+  \step[justification]{Another step.}   % <-- optional argument first
+\end{proof}
+\end{verbatim}
+
+The \verb|\step| command has one mandatory argument (the step text) and one optional
+argument (the justification, printed in parentheses at the right margin).
+
+Steps are automatically numbered. You can label and reference them using the usual
+\LaTeX\ mechanism:
+\begin{verbatim}
+\step{Main lemma.}\label{lem:main}
+...
+By Lemma~\ref{lem:main}, we have ...
+\end{verbatim}
+
+\section{Example}
+Here is a complete example:
+\begin{proof}
+  \step{Assume $x \in \mathbb{R}$.}
+  \step[definition of square]{Then $x^2 \ge 0$.}   % <-- fixed
+  \step[algebra]{Therefore $x^2 + 1 > 0$.}        % <-- fixed
+\end{proof}
+
+\section{Implementation notes}
+The package uses \verb|\refstepcounter| for cross‑referencing, and the optional
+argument is implemented via \verb|\@ifnextchar| to demonstrate token look‑ahead.
+Vertical spacing is controlled by two skips: \verb|\stepbeforeskip| and \verb|\stepafterskip|.
+The code is heavily commented to explain the TeX concepts used.
+
+\end{document}

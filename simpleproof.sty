@@ -1,0 +1,53 @@
+% simpleproof.sty
+% Package for proofs with numbered steps and optional justifications
+% Author: Your Name
+% Date: 2025-03-01
+% Version: 1.0
+
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{simpleproof}[2025-03-01 v1.0 Proofs with numbered steps]
+
+% Load helper package for robust cross-referencing (provides expandable \ref)
+\RequirePackage{refcount}
+
+% --- Counter for steps ---
+% We define a counter 'step' that we will increment with each \step.
+% No reset dependency; we reset manually at start of proof environment.
+\newcounter{step}
+\renewcommand{\thestep}{\arabic{step}}   % print step number as arabic numeral
+
+% --- Vertical spacing skips (glue) ---
+% These add flexible space before and after each step.
+\newskip\stepbeforeskip \stepbeforeskip=3pt plus 1pt minus 1pt
+\newskip\stepafterskip  \stepafterskip =2pt plus 1pt
+
+% --- The \step command with optional argument ---
+% We use token look-ahead (\@ifnextchar) to detect a '['.
+% This is a classic TeX technique for optional arguments.
+\makeatletter
+\def\step{\@ifnextchar[{\step@opt}{\step@noopt}}
+% Version with optional justification: \step[just]{text}
+\def\step@opt[#1]#2{%
+  \par\addvspace{\stepbeforeskip}%   % vertical space before
+  \noindent
+  \refstepcounter{step}\thestep.~#2% % number and text
+  \hfill (#1)%                       % justification at right margin
+  \par\addvspace{\stepafterskip}%    % vertical space after
+}
+% Version without optional argument: \step{text}
+\def\step@noopt#1{%
+  \par\addvspace{\stepbeforeskip}%
+  \noindent
+  \refstepcounter{step}\thestep.~#1%
+  \par\addvspace{\stepafterskip}%
+}
+\makeatother
+
+% --- The proof environment ---
+% Resets step counter and applies italic shape.
+\newenvironment{proof}{%
+  \setcounter{step}{0}%   % start numbering from 1
+  \par\itshape
+}{%
+  \par
+}
