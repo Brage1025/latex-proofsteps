@@ -26,6 +26,8 @@ See the [documentation](simpleproof-doc.pdf) for examples and details.
 
 LPPL 1.3c
 
+---
+
 <div align="center">
 
 Created by [Brage1025](https://github.com/Brage1025)
